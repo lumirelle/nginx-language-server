@@ -10,29 +10,18 @@ A [Language Server](https://microsoft.github.io/language-server-protocol/) for `
 
 ## Features
 
-- **Completion** of directives valid in the current block (`http`, `server`,
-  `location`, `stream`, `mail`, `if in location`, ...), of `$variables`, and
-  of snippets for common blocks (HTTPS server, reverse proxy, PHP-FPM, ...).
-- **Hover** documentation for directives and variables, including prefix
-  variables such as `$arg_page` or `$http_user_agent`, with the version a
-  directive appeared in, an NGINX Plus marker and a link to nginx.org.
-- **Diagnostics** while you type: syntax errors, unknown directives and
-  directives used where nginx does not allow them.
+- **Completion** of directives valid in the current block (`http`, `server`, `location`, `stream`, `mail`, `if in location`, ...), of `$variables`, and of snippets for common blocks (HTTPS server, reverse proxy, PHP-FPM, ...).
+- **Hover** documentation for directives and variables, including prefix variables such as `$arg_page` or `$http_user_agent`, with the version a directive appeared in, an NGINX Plus marker and a link to nginx.org.
+- **Diagnostics** while you type: syntax errors, unknown directives and directives used where nginx does not allow them.
 - **Outline** of `http` / `server` / `location` / `upstream` blocks.
-- **Go to definition** on `include` (globs included) and from `proxy_pass`
-  and the other `*_pass` directives to their `upstream`; `include` paths are
-  clickable links.
+- **Go to definition** on `include` (globs included) and from `proxy_pass` and the other `*_pass` directives to their `upstream`; `include` paths are clickable links.
 - **Formatting** that keeps comments, blank lines and Lua code intact.
 
-Everything keeps working while the file is incomplete, and the server never
-reads included files unless you ask to jump to them. The directive data is
-generated from the nginx.org documentation (nginx 1.31) and refreshed
-monthly.
+Everything keeps working while the file is incomplete, and the server never reads included files unless you ask to jump to them. The directive data is generated from the nginx.org documentation (nginx 1.31) and refreshed monthly.
 
 ## Installation
 
-The server is distributed through GitHub. With
-[uv](https://docs.astral.sh/uv/):
+The server is distributed through GitHub. With [uv](https://docs.astral.sh/uv/):
 
 ```bash
 uv tool install git+https://github.com/lumirelle/nginx-language-server
@@ -44,16 +33,14 @@ or with [pipx](https://pipx.pypa.io/):
 pipx install git+https://github.com/lumirelle/nginx-language-server
 ```
 
-Wheels are also attached to every
-[GitHub release](https://github.com/lumirelle/nginx-language-server/releases).
+Wheels are also attached to every [GitHub release](https://github.com/lumirelle/nginx-language-server/releases).
 Python 3.10 to 3.15 is confiremd as supported.
 
 ## Editor setup
 
 ### Neovim
 
-With [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) installed
-(Neovim 0.11+):
+With [nvim-lspconfig](https://github.com/neovim/nvim-lspconfig) installed (Neovim 0.11+):
 
 ```lua
 vim.lsp.enable("nginx_language_server")
@@ -101,8 +88,7 @@ Settings are passed as `initializationOptions`:
 }
 ```
 
-Set `unknownDirectives` to `false` to silence warnings about directives of
-third-party modules (OpenResty, Brotli, ...).
+Set `unknownDirectives` to `false` to silence warnings about directives of third-party modules (OpenResty, Brotli, ...).
 
 ## Command line
 
@@ -137,13 +123,9 @@ make format      # format the code
 make data        # regenerate directive data from nginx.org
 ```
 
-A release is made by bumping `version` in `pyproject.toml`, updating
-`CHANGELOG.md` and pushing a `vX.Y.Z` tag; the release workflow builds the
-wheel and publishes a GitHub release.
+A release is made by bumping `version` in `pyproject.toml`, updating `CHANGELOG.md` and pushing a `vX.Y.Z` tag; the release workflow builds the wheel and publishes a GitHub release.
 
 ## Credits
 
-Originally written by Samuel Roeca. The first versions of the nginx
-directive data came from
-[hangxingliu/vscode-nginx-conf-hint](https://github.com/hangxingliu/vscode-nginx-conf-hint).
+Originally written by Samuel Roeca. The first versions of the nginx directive data came from [hangxingliu/vscode-nginx-conf-hint](https://github.com/hangxingliu/vscode-nginx-conf-hint).
 Licensed under the GPL-3.0-only.
